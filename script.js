@@ -158,7 +158,8 @@ if (detailImage) {
   const params = new URLSearchParams(location.search);
   const imagePath = params.get('image') || '';
   const title = params.get('title') || '图片详情';
-  const from = params.get('from') || '';
+  const sourcePage = params.get('from') || '';
+  const from = sourcePage.endsWith('.html') ? sourcePage : `${sourcePage}.html`;
   const allowedPages = ['education.html', 'research.html', 'practice.html', 'project-management.html', 'skills.html', 'interests.html'];
   if (/^assets\/(photos|documents)\/[a-z0-9-]+\.(jpg|png)$/.test(imagePath)) {
     detailImage.src = imagePath;
